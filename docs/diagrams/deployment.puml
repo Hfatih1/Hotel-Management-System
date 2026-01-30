@@ -1,0 +1,20 @@
+@startuml
+title Deployment Diagram - HotelManagement
+
+node "Client PC" {
+  component "HotelManagement.jar (Java Swing App)" as App
+}
+
+node "Database Server (local or remote)" {
+  database "MySQL (hotel3)" as DB
+}
+
+App --> DB : JDBC (mysql-connector)
+App --> "iText library" : PDF generation
+
+note left of App
+  Runs as desktop application (JRE).
+  Configuration: src/project/ConnectionProvider.java (DB URL).
+end note
+
+@enduml

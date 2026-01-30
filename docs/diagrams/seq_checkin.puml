@@ -1,0 +1,23 @@
+@startuml
+title Sequence - Customer Check-In
+
+actor User
+participant "CustomerCheckIn(UI)" as UI
+participant "Select" as Select
+participant "InsertUpdateDelete" as IUD
+participant "ConnectionProvider / MySQL" as DB
+
+User -> UI: open CheckIn form
+UI -> Select: query available rooms (bed, roomType, status='Not Booked')
+Select -> DB: executeQuery(...)
+DB --> Select: ResultSet (roomNo list)
+Select --> UI: return room list
+User -> UI: choose room, enter customer data
+UI -> IUD: update room set status='Booked'
+IUD -> DB: executeUpdate(...)
+UI -> IUD: insert into customer(...)
+IUD -> DB: executeUpdate(...)
+IUD --> UI: success message
+UI --> User: "Customer Check In Successfully"
+
+@enduml

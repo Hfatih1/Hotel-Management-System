@@ -1,0 +1,69 @@
+@startuml
+title HotelManagement - Class Diagram (simplified)
+
+class ConnectionProvider {
+  +getCon(): Connection
+}
+
+class Select {
+  +getData(query: String): ResultSet
+}
+
+class InsertUpdateDelete {
+  +setData(query: String, msg: String): void
+}
+
+class Tables {
+  +main(args: String[]): void
+}
+
+class Login {
+  -emailField
+  -passwordField
+  +loginAction(): void
+}
+
+class Home {
+  +openManageRoom(): void
+  +openCheckIn(): void
+  +openCheckOut(): void
+}
+
+class ManageRoom {
+  -jTable1
+  +addRoom(): void
+  +loadRooms(): void
+}
+
+class CustomerCheckIn {
+  -jComboBox2
+  -jComboBox3
+  -jComboBox4
+  +rezervacija(): void
+  +roomDetails(): void
+}
+
+class CustomerCheckOut {
+  -jTextField1
+  +searchRoom(): void
+  +checkout(): void
+}
+
+ConnectionProvider ..> Select : uses
+ConnectionProvider ..> InsertUpdateDelete : uses
+Select ..> ManageRoom : used by
+Select ..> CustomerCheckIn : used by
+Select ..> CustomerCheckOut : used by
+InsertUpdateDelete ..> ManageRoom : used by
+InsertUpdateDelete ..> CustomerCheckIn : used by
+InsertUpdateDelete ..> CustomerCheckOut : used by
+Login ..> Home : opens
+Home ..> ManageRoom : opens
+Home ..> CustomerCheckIn : opens
+Home ..> CustomerCheckOut : opens
+
+note as N1
+  Ovo je pojednostavljeni dijagram klasa fokusiran na glavne komponente.
+end note
+
+@enduml

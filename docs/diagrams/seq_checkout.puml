@@ -1,0 +1,26 @@
+@startuml
+title Sequence - Customer Check-Out
+
+actor User
+participant "CustomerCheckOut(UI)" as UI
+participant "Select" as Select
+participant "InsertUpdateDelete" as IUD
+participant "iText (PDF)" as PDF
+participant "ConnectionProvider / MySQL" as DB
+
+User -> UI: enter roomNo and click Search
+UI -> Select: select * from customer where roomNo=... and checkout is NULL
+Select -> DB: executeQuery(...)
+DB --> Select: ResultSet (customer row)
+Select --> UI: customer data
+UI -> UI: calculate days, totalAmount
+User -> UI: click Check Out
+UI -> IUD: update customer set numberOfDaysStay, totalAmount, checkout
+IUD -> DB: executeUpdate(...)
+UI -> IUD: update room set status='Not Booked'
+IUD -> DB: executeUpdate(...)
+UI -> PDF: generate invoice id.pdf using iText
+PDF --> UI: file created (D:\id.pdf)
+UI --> User: ask to print / open PDF
+
+@enduml
