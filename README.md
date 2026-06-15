@@ -1,21 +1,24 @@
-# HotelManagement
+# Hotel Management System
 
-Desktop Java Swing aplikacija za upravljanje hotelom (prijava, upravljanje sobama, check-in, check-out, generiranje PDF računa).
+A desktop application designed to streamline hotel operations, including guest registration, room management, check-in/check-out workflows, and automated PDF invoice generation. Built using Java Swing and the NetBeans GUI Builder.
 
-Sadržaj repozitorija:
-- `src/` — izvori Java (NetBeans GUI builder)
-- `dist/` — izgrađeni JAR i biblioteke
-- `docs/` — tehnička dokumentacija i UML izvori
+## Repository Structure
+* `src/` — Java source code (NetBeans GUI forms and logic).
+* `dist/` — Compiled JAR file and required libraries.
+* `docs/` — Technical documentation, diagrams, and database scripts.
 
-Brzi start:
-1. Instalirajte JDK (11+).
-2. Instalirajte MySQL i kreirajte bazu `hotel3`.
-3. Pokrenite SQL skriptu `docs/init_db.sql` (ili pokrenite `src/project/tables.java` iz IDE-a) da kreirate tablice.
-4. Provjerite DB konekciju u `src/project/ConnectionProvider.java`.
-5. Pokrenite aplikaciju: `java -jar dist/HotelManagement.jar`
+## Quick Start
 
-Napomene o sigurnosti i postavkama:
-- Promijenite root pristup (ConnectionProvider) u korisnika s ograničenim privilegijama.
-- Lozinke u bazi trenutno su u plain-textu — preporučeno je hashiranje.
-- Konfigurirajte putanju za PDF u `CustomerCheckOut.java` ili omogućite konfiguracijsku datoteku.
+### 1. Prerequisites
+* Install JDK (Version 11 or higher).
+* Install MySQL Server.
 
+### 2. Database Setup
+* Create a new MySQL database named `hotel`.
+* Run the SQL initialization script located at `docs/init_db.sql` (alternatively, you can execute `src/project/tables.java` directly from your IDE to generate the required tables).
+* Verify and update your database credentials in `src/project/ConnectionProvider.java`.
+
+### 3. Running the Application
+Navigate to the root directory and run the compiled JAR file:
+```bash
+java -jar dist/HotelManagement.jar
